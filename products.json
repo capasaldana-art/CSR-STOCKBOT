@@ -1,0 +1,38 @@
+[
+  {
+    "ref": "P800",
+    "name": "Poche P800",
+    "type": "consommable",
+    "mode": "debit",
+    "unit": "pcs",
+    "entryQty": 50,
+    "stock": 32
+  },
+  {
+    "ref": "D120",
+    "name": "Disque D120",
+    "type": "consommable",
+    "mode": "debit",
+    "unit": "pcs",
+    "entryQty": 100,
+    "stock": 84
+  },
+  {
+    "ref": "BLANC01",
+    "name": "Peinture blanc",
+    "type": "produit",
+    "mode": "inventaire",
+    "unit": "kg",
+    "entryQty": 25,
+    "stock": 12.4
+  },
+  {
+    "ref": "SOLV01",
+    "name": "Solvant",
+    "type": "liquide",
+    "mode": "inventaire",
+    "unit": "kg",
+    "entryQty": 20,
+    "stock": 8.7
+  }
+]

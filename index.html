@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSR StockBot</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CSR</p>
+          <h1>StockBot</h1>
+        </div>
+        <button class="icon-button" id="resetDemo" type="button" title="Recharger les references de base" aria-label="Recharger les references de base">
+          <span aria-hidden="true">R</span>
+        </button>
+      </header>
+
+      <section class="status-panel" aria-live="polite">
+        <div>
+          <span class="status-label">Dernier geste</span>
+          <strong id="lastAction">Pret</strong>
+        </div>
+        <span class="status-pill" id="scanState">Scan</span>
+      </section>
+
+      <section class="scanner-panel">
+        <div id="qrReader" class="qr-reader"></div>
+        <div class="manual-scan">
+          <input id="manualCode" type="text" inputmode="text" autocomplete="off" placeholder="CSR:P800" aria-label="Code QR manuel" />
+          <button id="manualScan" type="button">OK</button>
+        </div>
+      </section>
+
+      <section class="screen active" id="screen-debit" data-screen="debit">
+        <div class="mode-head">
+          <h2>Debit</h2>
+          <p>Consommables : scan = -1 immediat.</p>
+        </div>
+        <div class="action-log" id="debitLog"></div>
+      </section>
+
+      <section class="screen" id="screen-entree" data-screen="entree">
+        <div class="mode-head">
+          <h2>Entree</h2>
+          <p>Produit scanne, conditionnement par defaut, validation simple.</p>
+        </div>
+        <div class="pending-card hidden" id="entryPending">
+          <span id="entryRef"></span>
+          <strong id="entryAmount"></strong>
+          <button id="confirmEntry" type="button">Valider</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-inventaire" data-screen="inventaire">
+        <div class="mode-head">
+          <h2>Inventaire</h2>
+          <p>Peinture et liquides : scan, photo balance, poids valide.</p>
+        </div>
+        <div class="pending-card hidden" id="inventoryPending">
+          <span id="inventoryRef"></span>
+          <label class="file-button">
+            <input id="scalePhoto" type="file" accept="image/*" capture="environment" />
+            Photo balance
+          </label>
+          <label class="weight-field">
+            <span>Poids</span>
+            <input id="weightInput" type="number" inputmode="decimal" step="0.01" min="0" />
+          </label>
+          <button id="confirmWeight" type="button">Valider</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-add" data-screen="add">
+        <form class="ref-form" id="refForm">
+          <div class="mode-head">
+            <h2>Ajouter reference</h2>
+            <p>QR genere au format CSR:&lt;REFERENCE&gt;.</p>
+          </div>
+          <label>Ref<input name="ref" required maxlength="24" autocomplete="off" /></label>
+          <label>Nom<input name="name" required maxlength="64" autocomplete="off" /></label>
+          <div class="two-cols">
+            <label>Type
+              <select name="type">
+                <option value="consommable">Consommable</option>
+                <option value="produit">Produit</option>
+                <option value="liquide">Liquide</option>
+              </select>
+            </label>
+            <label>Mode
+              <select name="mode">
+                <option value="debit">Debit</option>
+                <option value="inventaire">Inventaire</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-cols">
+            <label>Unite<input name="unit" required value="pcs" maxlength="12" /></label>
+            <label>Entree defaut<input name="entryQty" required type="number" value="1" min="0" step="0.01" /></label>
+          </div>
+          <button type="submit">Creer QR</button>
+        </form>
+        <div class="qr-output hidden" id="qrOutput">
+          <canvas id="qrCanvas"></canvas>
+          <span id="qrText"></span>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Pages">
+        <button class="active" type="button" data-target="debit">Debit</button>
+        <button type="button" data-target="entree">Entree</button>
+        <button type="button" data-target="inventaire">Inventaire</button>
+        <button type="button" data-target="add">Ajouter</button>
+      </nav>
+    </main>
+  </body>
+</html>
